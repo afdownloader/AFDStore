@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFDStore - App Store</title>
+<link rel="icon" href="https://s34.picofile.com/file/8488227534/AFDStore.png" type="image/png">
+<style>
+        :root {
+            --primary: #007AFF;
+            --primary-dark: #0056CC;
+            --primary-glow: rgba(0, 122, 255, 0.15);
+            --background: linear-gradient(135deg, #F2F2F7 0%, #E5E5EA 100%);
+            --card-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.7));
+            --text-primary: #1D1D1F;
+            --text-secondary: #8E8E93;
+            --accent: #5856D6;
+            --accent-glow: rgba(88, 86, 214, 0.15);
+            --success: #34C759;
+            --warning: #FF9500;
+            --danger: #FF3B30;
+            --radius: 20px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.12);
+            --shadow-glass: 0 4px 24px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            --maxw: 880px;
+            --shadow-sm: 0 2px 16px rgba(0,0,0,0.04);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+            --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.5));
+            --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+            --gradient-primary: linear-gradient(135deg, #5AC8FA 0%, #007AFF 50%, #5856D6 100%);
+            --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            --blur-amount: blur(20px) saturate(180%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --neon-glow: 0 0 20px rgba(0, 122, 255, 0.3);
+            --card-hover-transform: translateY(-8px) scale(1.02);
+        }
+        .dark-mode {
+            --primary: #0A84FF;
+            --primary-dark: #0056CC;
+            --primary-glow: rgba(10, 132, 255, 0.2);
+            --background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+            --card-bg: linear-gradient(145deg, rgba(40, 40, 42, 0.8), rgba(30, 30, 32, 0.6));
+            --text-primary: #F2F2F7;
+            --text-secondary: #98989D;
+            --accent: #5E5CE6;
+            --accent-glow: rgba(94, 92, 230, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.3);
+            --shadow-glass: 0 4px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            --glass-bg: linear-gradient(145deg, rgba(40, 40, 42, 0.7), rgba(30, 30, 32, 0.5));
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --gradient-card: linear-gradient(145deg, rgba(40,40,42,0.8), rgba(30,30,32,0.6));
+            --neon-glow: 0 0 20px rgba(10, 132, 255, 0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; }
+        body { background: var(--background); color: var(--text-primary); line-height: 1.6; padding-bottom: 90px; min-height: 100vh; transition: var(--transition); }
+        .theme-toggle { position: fixed; top: 20px; left: 20px; z-index: 1000; width: 50px; height: 50px; border-radius: 50%; background: var(--glass-bg); backdrop-filter: var(--blur-amount); border: var(--glass-border); box-shadow: var(--shadow-glass); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); }
+        .theme-toggle:hover { transform: scale(1.1); box-shadow: var(--shadow-hover); }
+        .theme-toggle i { font-size: 22px; color: var(--text-primary); }
+        .navbar { position: sticky; top: 0; z-index: 100; background: var(--glass-bg); backdrop-filter: var(--blur-amount); border-bottom: var(--glass-border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-glass); transition: var(--transition); }
+        .nav-left { display: flex; align-items: center; gap: 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: var(--radius); background: var(--glass-bg); backdrop-filter: var(--blur-amount); border: var(--glass-border); box-shadow: var(--shadow-glass); transition: var(--transition); }
+        .logo:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+        .logo img { width: 36px; height: 36px; border-radius: 12px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
+        .logo-text { font-weight: 800; font-size: 22px; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.5px; }
+        .nav-tabs { display: flex; gap: 20px; }
+        .nav-tab { font-weight: 700; font-size: 16px; color: var(--text-secondary); padding: 10px 16px; position: relative; cursor: pointer; transition: var(--transition); border-radius: 12px; backdrop-filter: blur(10px); }
+        .nav-tab:hover { color: var(--primary); background: var(--primary-glow); transform: translateY(-2px); }
+        .nav-tab.active { color: var(--primary); background: var(--primary-glow); box-shadow: var(--shadow-inset); }
+        .nav-tab.active::after { content: ''; position: absolute; bottom: -4px; left: 16px; right: 16px; height: 3px; background: var(--gradient-primary); border-radius: 3px; }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .today-section { padding: 32px 24px; background: linear-gradient(135deg, rgba(142, 68, 173, 0.9), rgba(52, 152, 219, 0.9)); color: white; border-radius: 0 0 32px 32px; margin-bottom: 32px; position: relative; overflow: hidden; }
+        .today-section::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=2000'); background-size: cover; opacity: 0.1; mix-blend-mode: overlay; }
+        .today-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; position: relative; z-index: 1; }
+        .today-title { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .today-date { font-size: 18px; opacity: 0.9; font-weight: 600; padding: 8px 16px; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+        .today-card { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(20px); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2); border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 1; transition: var(--transition); }
+        .today-card:hover { transform: translateY(-4px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3); }
+        .today-badge { background: rgba(255, 255, 255, 0.25); padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: 700; align-self: flex-start; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); }
+        .today-app-name { font-size: 32px; font-weight: 800; text-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .today-app-desc { font-size: 18px; opacity: 0.9; max-width: 600px; }
+        .today-actions { display: flex; gap: 16px; }
+        .btn { padding: 14px 28px; border-radius: 18px; font-weight: 700; font-size: 16px; cursor: pointer; transition: var(--transition); border: none; position: relative; overflow: hidden; }
+        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .btn:hover::before { left: 100%; }
+        .btn-primary { background: white; color: var(--primary); box-shadow: 0 12px 40px rgba(255, 255, 255, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 20px 60px rgba(255, 255, 255, 0.4); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.2); color: white; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.3); }
+        .btn-secondary:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.3); }
+        .section { padding: 0 24px; margin-bottom: 48px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .section-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; position: relative; padding-left: 16px; }
+        .section-title::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gradient-primary); border-radius: 4px; }
+        .see-all { color: var(--primary); font-weight: 700; font-size: 16px; cursor: pointer; padding: 10px 20px; border-radius: 12px; transition: var(--transition); background: var(--primary-glow); }
+        .see-all:hover { transform: translateX(-4px); box-shadow: var(--shadow-sm); }
+        .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+        .app-card { background: var(--glass-bg); backdrop-filter: var(--blur-amount); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-glass); transition: var(--transition); display: flex; flex-direction: column; gap: 16px; cursor: pointer; border: var(--glass-border); position: relative; overflow: hidden; }
+        .app-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient-primary); opacity: 0; transition: var(--transition); }
+        .app-card:hover { transform: var(--card-hover-transform); box-shadow: var(--shadow-hover), var(--neon-glow); }
+        .app-card:hover::before { opacity: 1; }
+        .app-icon { width: 70px; height: 70px; border-radius: 20px; object-fit: cover; align-self: center; box-shadow: 0 12px 32px rgba(0,0,0,0.15); transition: var(--transition); }
+        .app-card:hover .app-icon { transform: scale(1.1) rotate(5deg); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .app-name { font-weight: 700; font-size: 16px; text-align: center; color: var(--text-primary); }
+        .app-category { color: var(--text-secondary); font-size: 13px; text-align: center; font-weight: 500; }
+        .app-rating { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; }
+        .stars { color: #FF9500; text-shadow: 0 2px 8px rgba(255, 149, 0, 0.3); }
+        .categories { display: flex; gap: 16px; overflow-x: auto; padding: 20px 0; scrollbar-width: none; }
+        .categories::-webkit-scrollbar { display: none; }
+        .category { background: var(--glass-bg); backdrop-filter: var(--blur-amount); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-glass); display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 120px; transition: var(--transition); border: var(--glass-border); position: relative; overflow: hidden; }
+        .category:hover { transform: translateY(-8px) scale(1.05); box-shadow: var(--shadow-hover); }
+        .category-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--gradient-primary); color: white; font-size: 24px; box-shadow: 0 8px 24px rgba(0, 122, 255, 0.3); }
+        .category-name { font-weight: 700; font-size: 14px; text-align: center; color: var(--text-primary); }
+        .tab-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--glass-bg); backdrop-filter: var(--blur-amount); border-radius: 24px; display: flex; justify-content: space-around; padding: 16px; box-shadow: var(--shadow-lg); border: var(--glass-border); width: calc(100% - 48px); max-width: var(--maxw); z-index: 90; }
+        .tab-item { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 12px; cursor: pointer; transition: var(--transition); padding: 8px 16px; border-radius: 16px; position: relative; }
+        .tab-item::before { content: ''; position: absolute; inset: 0; background: var(--primary-glow); border-radius: 16px; opacity: 0; transition: var(--transition); }
+        .tab-item.active { color: var(--primary); }
+        .tab-item.active::before { opacity: 1; }
+        .tab-item:hover { transform: translateY(-4px); color: var(--primary); }
+        .tab-icon { font-size: 24px; position: relative; z-index: 1; }
+        .app-detail-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--background); z-index: 1000; overflow-y: auto; }
+        .app-detail-page.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 16px; padding: 16px 24px; background: var(--glass-bg); backdrop-filter: var(--blur-amount); border-bottom: var(--glass-border); box-shadow: var(--shadow-glass); }
+        .nav .left { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--glass-bg); backdrop-filter: blur(20px); box-shadow: var(--shadow-glass); transition: var(--transition); cursor: pointer; border: var(--glass-border); }
+        .nav .left:hover { background: var(--primary-glow); transform: scale(1.1); box-shadow: var(--shadow-hover); }
+        .nav .center { flex: 1; text-align: center; font-weight: 800; font-size: 20px; letter-spacing: -0.5px; color: var(--text-primary); }
+        .nav .open { background: var(--gradient-primary); color: white; padding: 12px 24px; border-radius: 18px; font-weight: 800; font-size: 16px; box-shadow: 0 12px 40px rgba(0, 122, 255, 0.4); transition: var(--transition); border: none; cursor: pointer; text-decoration: none; }
+        .nav .open:hover { transform: scale(1.05); box-shadow: 0 20px 60px rgba(0, 122, 255, 0.5); }
+        .hero { width: 100%; max-width: var(--maxw); margin: 0 auto; }
+        .hero-banner { position: relative; height: 240px; overflow: hidden; border-bottom: var(--glass-border); }
+        .hero-banner img.bg { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(120%) contrast(110%); transform: scale(1.02); }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.1)); pointer-events: none; }
+        .header-row { display: flex; gap: 24px; align-items: flex-start; padding: 24px; max-width: var(--maxw); margin: -80px auto 0; box-sizing: border-box; position: relative; z-index: 10; }
+        .app-icon-large { width: 140px; height: 140px; border-radius: 32px; background: var(--glass-bg); box-shadow: var(--shadow-lg), inset 0 -8px 16px rgba(0, 0, 0, 0.1); overflow: hidden; flex: 0 0 140px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(20px); border: var(--glass-border); transition: var(--transition); }
+        .app-icon-large:hover { transform: scale(1.05); }
+        .app-icon-large img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .meta { flex: 1; display: flex; flex-direction: column; justify-content: center; background: transparent; padding-top: 12px; }
+        .app-name-large { font-size: 36px; font-weight: 900; margin: 8px 0 4px; letter-spacing: -1px; color: var(--text-primary); }
+        .developer { color: var(--text-secondary); font-size: 17px; margin-bottom: 12px; font-weight: 600; }
+        .shortline { color: var(--text-secondary); font-size: 16px; margin-top: 8px; line-height: 1.5; }
+        .actions { display: flex; flex-direction: column; gap: 16px; align-items: flex-end; }
+        .get-btn { background: var(--gradient-primary); color: white; padding: 14px 32px; border-radius: 20px; font-weight: 900; box-shadow: 0 16px 48px rgba(0, 122, 255, 0.4); border: none; font-size: 18px; cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-block; text-align: center; position: relative; overflow: hidden; }
+        .get-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .get-btn:hover { transform: scale(1.05); box-shadow: 0 24px 60px rgba(0, 122, 255, 0.5); }
+        .get-btn:hover::before { left: 100%; }
+        .divider { height: 2px; background: linear-gradient(90deg, transparent, var(--primary), transparent); margin-top: 20px; max-width: var(--maxw); margin-left: auto; margin-right: auto; opacity: 0.3; }
+        .meta-scroll { display: flex; overflow-x: auto; gap: 24px; padding: 24px; max-width: var(--maxw); margin: 0 auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .meta-scroll::-webkit-scrollbar { display: none; }
+        .meta-card { min-width: 160px; background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 20px; padding: 20px; border: var(--glass-border); box-shadow: var(--shadow-glass); transition: var(--transition); flex-shrink: 0; }
+        .meta-card:hover { background: var(--gradient-card); transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .meta-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        .meta-value { font-size: 28px; font-weight: 900; margin-top: 12px; letter-spacing: -1px; color: var(--text-primary); }
+        .meta-sub { color: var(--text-secondary); font-size: 14px; margin-top: 8px; font-weight: 500; }
+        .screenshots { max-width: var(--maxw); margin: 32px auto 12px; padding-left: 12px; }
+        .ss-track { display: flex; gap: 20px; overflow-x: auto; padding: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .ss-track::-webkit-scrollbar { display: none; }
+        .ss { flex: 0 0 300px; min-width: 300px; max-width: 300px; height: 540px; border-radius: 32px; overflow: hidden; background: #111; box-shadow: var(--shadow-lg); transition: var(--transition); position: relative; }
+        .ss:hover { transform: scale(1.03); box-shadow: var(--shadow-hover); }
+        .ss img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .details-section { max-width: var(--maxw); margin: 32px auto; padding: 0 24px; }
+        .details-section h3 { margin: 0 0 24px 0; font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: var(--text-primary); }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
+        .detail-item { background: var(--glass-bg); backdrop-filter: blur(20px); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-glass); border: var(--glass-border); transition: var(--transition); display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .detail-item:hover { background: var(--gradient-card); transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .detail-item h4 { margin: 0 0 12px 0; font-size: 18px; font-weight: 800; color: var(--text-primary); }
+        .detail-item p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
+        .footer { background: var(--glass-bg); backdrop-filter: var(--blur-amount); border-top: var(--glass-border); padding: 32px 24px; margin-top: 60px; }
+        .footer-content { max-width: var(--maxw); margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+        .footer-link { color: var(--text-secondary); text-decoration: none; font-size: 15px; transition: var(--transition); padding: 8px 16px; border-radius: 12px; font-weight: 500; }
+        .footer-link:hover { color: var(--primary); background: var(--primary-glow); transform: translateY(-2px); }
+        .footer-copyright { text-align: center; color: var(--text-secondary); font-size: 14px; font-weight: 500; }
+        @media (min-width: 768px) { .apps-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } .section, .today-section { padding: 0 32px; } .navbar { padding: 16px 32px; } }
+        @media (min-width: 1024px) { .apps-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+        @media (min-width: 880px) { .ss { height: 560px; } .app-name-large { font-size: 40px; } .hero-banner { height: 280px; } .header-row { margin-top: -90px; } }
+        @media (max-width: 680px) { .header-row { flex-wrap: wrap; } .actions { flex-direction: row; width: 100%; justify-content: space-between; margin-top: 20px; } .details-grid { grid-template-columns: 1fr; } .nav-tabs { display: none; } .theme-toggle { top: 12px; left: 12px; width: 44px; height: 44px; } .tab-bar { bottom: 12px; width: calc(100% - 24px); padding: 12px; } }
+    </style>
+</head>
+<body>
+
+    <div class="theme-toggle" id="theme-toggle"><i>🌙</i></div>
+    <div id="home-page">
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo">
+                    <img src="https://s34.picofile.com/file/8488227534/AFDStore.png" alt="Logo">
+                    <span class="logo-text">AFDStore</span>
+                </div>
+                <div class="nav-tabs">
+                    <div class="nav-tab active">امروز</div>
+                    <div class="nav-tab">بازی‌ها</div>
+                    <div class="nav-tab">برنامه‌ها</div>
+                    <div class="nav-tab">آپدیت‌ها</div>
+                    <div class="nav-tab">جستجو</div>
+                </div>
+            </div>
+            <div class="nav-right"></div>
+        </nav>
+        <section class="today-section">
+            <div class="today-header">
+                <h1 class="today-title">امروز در AFDStore</h1>
+                <div class="today-date" id="today-date">دوشنبه، ۲۵ آبان</div>
+            </div>
+            <div class="today-card">
+                <div class="today-badge">برنامه هفته</div>
+                <h2 class="today-app-name">AFDStore</h2>
+                <p class="today-app-desc">اپ استور اختصاصی برای دانلود برنامه‌های کاربردی با طراحی 3D Glass مدرن</p>
+                <div class="today-actions">
+                    <button class="btn btn-primary" id="openAppDetail">دریافت</button>
+                    <button class="btn btn-secondary">اطلاعات بیشتر</button>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-header"><h2 class="section-title">برنامه‌های پیشنهادی</h2><div class="see-all">مشاهده همه</div></div>
+            <div class="apps-grid" id="suggested-apps"></div>
+        </section>
+        <section class="section">
+            <div class="section-header"><h2 class="section-title">دسته‌بندی‌ها</h2><div class="see-all">همه دسته‌ها</div></div>
+            <div class="categories">
+                <div class="category"><div class="category-icon">🎮</div><div class="category-name">بازی‌ها</div></div>
+                <div class="category"><div class="category-icon">📱</div><div class="category-name">شبکه‌های اجتماعی</div></div>
+                <div class="category"><div class="category-icon">💼</div><div class="category-name">بیزینس</div></div>
+                <div class="category"><div class="category-icon">🎵</div><div class="category-name">موسیقی</div></div>
+                <div class="category"><div class="category-icon">🎬</div><div class="category-name">ویدیو</div></div>
+                <div class="category"><div class="category-icon">🛒</div><div class="category-name">خرید</div></div>
+                <div class="category"><div class="category-icon">📚</div><div class="category-name">آموزش</div></div>
+                <div class="category"><div class="category-icon">🏠</div><div class="category-name">املاک</div></div>
+                <div class="category"><div class="category-icon">🚗</div><div class="category-name">خودرو</div></div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-header"><h2 class="section-title">برنامه‌های پرطرفدار</h2><div class="see-all">مشاهده همه</div></div>
+            <div class="apps-grid" id="popular-apps"></div>
+        </section>
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">درباره ما</a>
+                    <a href="#" class="footer-link">پشتیبانی</a>
+                    <a href="#" class="footer-link">حریم خصوصی</a>
+                    <a href="#" class="footer-link">شرایط استفاده</a>
+                    <a href="#" class="footer-link">تماس با ما</a>
+                </div>
+                <div class="footer-copyright" id="footer-copyright">© ۲۰۲۳ AFDStore. تمام حقوق محفوظ است.</div>
+            </div>
+        </footer>
+        <div class="tab-bar">
+            <div class="tab-item active"><div class="tab-icon">📱</div><div>امروز</div></div>
+            <div class="tab-item"><div class="tab-icon">🎮</div><div>بازی‌ها</div></div>
+            <div class="tab-item"><div class="tab-icon">📲</div><div>برنامه‌ها</div></div>
+            <div class="tab-item"><div class="tab-icon">🔄</div><div>آپدیت‌ها</div></div>
+            <div class="tab-item"><div class="tab-icon">🔍</div><div>جستجو</div></div>
+        </div>
+    </div>
+    <div id="app-detail-page" class="app-detail-page"></div>
+    
+<script>
+        const appsData = {
+  "afdstore": {
+    "name": "AFDStore",
+    "developer": "AFD, Inc.",
+    "description": "اپ استور اختصاصی برای دانلود برنامه‌های کاربردی با طراحی 3D Glass مدرن",
+    "icon": "https://s34.picofile.com/file/8488227534/AFDStore.png",
+    "banner": "https://s34.picofile.com/file/8488227534/AFDStore.png",
+    "downloadUrl": "https://afdownloader.com/afdstore/AFDStore.mobileconfig",
+    "screenshots": [
+      "https://s34.picofile.com/file/8488348268/screen_shot_AFDStore.png"
+    ],
+    "category": "اپ استور",
+    "rating": 4.8,
+    "reviews": 305,
+    "details": {
+      "version": "2.0.0",
+      "size": "58.6 MB",
+      "age": "4+",
+      "languages": "Persian, English",
+      "price": "Free"
+    }
+  },
+  "bizmlm": {
+    "name": "Bizmlm",
+    "developer": "Bizmlm Team",
+    "description": "پلتفرم جامع کسب و کار و شبکه‌ای (MLM) با امکانات پیشرفته",
+    "icon": "https://s34.picofile.com/file/8488521650/Bizmlm.png",
+    "banner": "https://s34.picofile.com/file/8488521650/Bizmlm.png",
+    "downloadUrl": "https://afdownloader.com/afdstore/Bizmlm.mobileconfig",
+    "screenshots": [
+      "https://s34.picofile.com/file/8488526950/screen_shot_Bizmlm_1.jpg",
+      "https://s34.picofile.com/file/8488526968/screen_shot_Bizmlm_2.jpg",
+      "https://s34.picofile.com/file/8488526976/screen_shot_Bizmlm_3.jpg"
+    ],
+    "category": "بیزینس و MLM",
+    "rating": 4.7,
+    "reviews": 287,
+    "details": {
+      "version": "1.5.2",
+      "size": "76.8 MB",
+      "age": "17+",
+      "languages": "Persian, English",
+      "price": "Free"
+    }
+  },
+  "sheypoor": {
+    "name": "شیپور",
+    "developer": "Sheypoor Co.",
+    "description": "بازار خرید و فروش و اجاره کالا و خدمات در ایران",
+    "icon": "https://s34.picofile.com/file/8488436284/Sheypoor.png",
+    "banner": "https://s34.picofile.com/file/8488437084/Sheypoor_Banner.png",
+    "downloadUrl": "https://afdownloader.com/afdstore/Sheypoor.mobileconfig",
+    "screenshots": [
+      "https://s34.picofile.com/file/8488437876/screen_shot_Sheypoor_1.jpg",
+      "https://s34.picofile.com/file/8488437884/screen_shot_Sheypoor_2.jpg",
+      "https://s34.picofile.com/file/8488437892/screen_shot_Sheypoor_3.jpg"
+    ],
+    "category": "آگهی و فروش",
+    "rating": 4.6,
+    "reviews": 412,
+    "details": {
+      "version": "4.12.0",
+      "size": "89.5 MB",
+      "age": "12+",
+      "languages": "Persian",
+      "price": "Free"
+    }
+  },
+  "afd-downloader": {
+    "name": "AFD Store",
+    "developer": "AFD, Inc.",
+    "description": "فروشگاه آنلاین با محصولات متنوع",
+    "icon": "https://s34.picofile.com/file/8488245650/AFD_Store.png",
+    "banner": "https://s34.picofile.com/file/8488245650/AFD_Store.png",
+    "downloadUrl": "https://afdownloader.com/AFD-Store.mobileconfig",
+    "screenshots": [
+      "https://s34.picofile.com/file/8488345218/screen_shot_afdownloader_1.jpeg",
+      "https://s34.picofile.com/file/8488345226/screen_shot_afdownloader_2.jpeg",
+      "https://s34.picofile.com/file/8488345242/screen_shot_afdownloader_3.jpeg",
+      "https://s34.picofile.com/file/8488345250/screen_shot_afdownloader_4.jpeg",
+      "https://s34.picofile.com/file/8488345268/screen_shot_afdownloader_5.jpeg"
+    ],
+    "category": "فروشگاه آنلاین",
+    "rating": 4.5,
+    "reviews": 289,
+    "details": {
+      "version": "2.1.0",
+      "size": "58.2 MB",
+      "age": "12+",
+      "languages": "Persian, English",
+      "price": "Free"
+    }
+  },
+  "digikala": {
+    "name": "Digikala",
+    "developer": "Digikala Company",
+    "description": "بزرگترین فروشگاه اینترنتی ایران",
+    "icon": "https://s34.picofile.com/file/8488227118/Digikala.png",
+    "banner": "https://s34.picofile.com/file/8488347484/Digikala_Banner.png",
+    "downloadUrl": "https://afdownloader.com/afdstore/Digikala.mobileconfig",
+    "screenshots": [
+      "https://s34.picofile.com/file/8488344650/screen_shot_Digikala_1.jpeg",
+      "https://s34.picofile.com/file/8488344676/screen_shot_Digikala_2.jpeg",
+      "https://s34.picofile.com/file/8488344692/screen_shot_Digikala_3.jpeg",
+      "https://s34.picofile.com/file/8488344700/screen_shot_Digikala_4.jpeg",
+      "https://s34.picofile.com/file/8488344718/screen_shot_Digikala_5.jpeg"
+    ],
+    "category": "خرید",
+    "rating": 4.9,
+    "reviews": 552,
+    "details": {
+      "version": "5.12.0",
+      "size": "127.4 MB",
+      "age": "4+",
+      "languages": "Persian",
+      "price": "Free"
+    }
+  },
+  "technolife": {
+    "name": "Technolife",
+    "developer": "Technolife Co.",
+    "description": "فروشگاه اینترنتی محصولات دیجیتال",
+    "icon": "https://s34.picofile.com/file/8488245468/technolife.png",
+    "banner": "https://s34.picofile.com/file/8488347518/TechnoLife_Banner.png",
+    "downloadUrl": "https://afdownloader.com/afdstore/Technolife.mobileconfig",
+    "screenshots": [
+      "https://s34.picofile.com/file/8488344976/screen_shot_TechnoLife_1.jpeg",
+      "https://s34.picofile.com/file/8488344984/screen_shot_TechnoLife_2.jpeg",
+      "https://s34.picofile.com/file/8488344992/screen_shot_TechnoLife_3.jpeg",
+      "https://s34.picofile.com/file/8488345000/screen_shot_TechnoLife_4.jpeg",
+      "https://s34.picofile.com/file/8488345018/screen_shot_TechnoLife_5.jpeg"
+    ],
+    "category": "فروشگاه",
+    "rating": 4.3,
+    "reviews": 224,
+    "details": {
+      "version": "3.2.1",
+      "size": "89.6 MB",
+      "age": "4+",
+      "languages": "Persian",
+      "price": "Free"
+    }
+  },
+  "okala": {
+    "name": "Okala",
+    "developer": "Okala Team",
+    "description": "سوپرمارکت آنلاین و خرید اینترنتی",
+    "icon": "https://s34.picofile.com/file/8488347900/Okala.png",
+    "banner": "https://s34.picofile.com/file/8488347918/Okala_Banner.png",
+    "downloadUrl": "https://afdownloader.com/afdstore/okala.mobileconfig",
+    "screenshots": [
+      "https://s34.picofile.com/file/8488344468/screen_shot_Okala_1.jpeg",
+      "https://s34.picofile.com/file/8488344484/screen_shot_Okala_2.jpeg",
+      "https://s34.picofile.com/file/8488344492/screen_shot_Okala_3.jpeg"
+    ],
+    "category": "خرید",
+    "rating": 4.2,
+    "reviews": 198,
+    "details": {
+      "version": "2.5.0",
+      "size": "76.3 MB",
+      "age": "4+",
+      "languages": "Persian",
+      "price": "Free"
+    }
+  },
+  "Qwen": {
+    "name": "Qwen",
+    "developer": "",
+    "description": "",
+    "icon": "https://github.com/afdownloader/AFDStore/blob/main/Qwen_Logo.png",
+    "banner": "https://github.com/afdownloader/AFDStore/blob/main/Qwen_Logo.png",
+    "downloadUrl": "https://github.com/afdownloader/AFDStore/releases/download/Qwen/Qwen.mobileconfig",
+    "screenshots": [],
+    "category": "هوش مصنوعی , Ai",
+    "rating": 5,
+    "reviews": 0,
+    "details": {
+      "version": "1.0.0",
+      "size": "55.4 KB",
+      "age": "All",
+      "languages": "English",
+      "price": "Free"
+    }
+  }
+};
+        function escapeHtml(unsafe) {
+            if (unsafe === null || unsafe === undefined) return '';
+            return String(unsafe).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+        }
+        function renderStars(rating) {
+            const full = Math.floor(rating);
+            const half = rating - full >= 0.5;
+            let s = '';
+            for (let i = 0; i < full; i++) s += '★';
+            if (half) s += '☆';
+            for (let i = s.length; i < 5; i++) s += '☆';
+            return s;
+        }
+        function renderAppCards(containerId, appKeys) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = appKeys.map(key => {
+                const app = appsData[key];
+                if (!app) return '';
+                return '<div class="app-card" data-app="' + escapeHtml(key) + '">' +
+                    '<img src="' + escapeHtml(app.icon) + '" alt="' + escapeHtml(app.name) + '" class="app-icon">' +
+                    '<div class="app-name">' + escapeHtml(app.name) + '</div>' +
+                    '<div class="app-category">' + escapeHtml(app.category) + '</div>' +
+                    '<div class="app-rating"><span class="stars">' + renderStars(app.rating) + '</span><span>' + app.rating + '</span></div>' +
+                    '</div>';
+            }).join('');
+        }
+        function renderAllApps() {
+            const keys = Object.keys(appsData);
+            renderAppCards('suggested-apps', keys);
+            renderAppCards('popular-apps', keys);
+        }
+        const appDetailPage = document.getElementById('app-detail-page');
+        function openAppDetail(appKey) {
+            const app = appsData[appKey];
+            if (!app) return;
+            const screenshotsHtml = (app.screenshots || []).map(url => '<div class="ss"><img src="' + escapeHtml(url) + '" alt="screenshot"></div>').join('');
+            appDetailPage.innerHTML = '<div class="nav">' +
+                '<div class="left" id="detail-back-btn">↩</div>' +
+                '<div class="center">' + escapeHtml(app.name) + '</div>' +
+                '<a class="open" href="' + escapeHtml(app.downloadUrl) + '" download>دریافت</a>' +
+                '</div>' +
+                '<div class="hero">' +
+                '<div class="hero-banner"><img class="bg" src="' + escapeHtml(app.banner || app.icon) + '" alt="banner"><div class="hero-overlay"></div></div>' +
+                '<div class="header-row">' +
+                '<div class="app-icon-large"><img src="' + escapeHtml(app.icon) + '" alt="' + escapeHtml(app.name) + '"></div>' +
+                '<div class="meta"><div class="app-name-large">' + escapeHtml(app.name) + '</div>' +
+                '<div class="developer">' + escapeHtml(app.developer || '') + '</div>' +
+                '<div class="shortline">' + escapeHtml(app.description || '') + '</div></div>' +
+                '<div class="actions"><a class="get-btn" href="' + escapeHtml(app.downloadUrl) + '" download>دریافت و نصب</a></div>' +
+                '</div></div>' +
+                '<div class="divider"></div>' +
+                '<div class="meta-scroll">' +
+                '<div class="meta-card"><div class="meta-title">امتیاز</div><div class="meta-value">' + app.rating + '</div><div class="meta-sub">از ' + (app.reviews || 0) + ' نظر</div></div>' +
+                '<div class="meta-card"><div class="meta-title">نسخه</div><div class="meta-value">' + escapeHtml(app.details && app.details.version || '-') + '</div><div class="meta-sub">آخرین نسخه</div></div>' +
+                '<div class="meta-card"><div class="meta-title">حجم</div><div class="meta-value">' + escapeHtml(app.details && app.details.size || '-') + '</div><div class="meta-sub">حجم فایل</div></div>' +
+                '<div class="meta-card"><div class="meta-title">رده سنی</div><div class="meta-value">' + escapeHtml(app.details && app.details.age || '-') + '</div><div class="meta-sub">محدودیت سنی</div></div>' +
+                '</div>' +
+                '<div class="screenshots"><h3 style="font-size:24px;font-weight:900;margin-bottom:8px;">تصاویر</h3><div class="ss-track">' + screenshotsHtml + '</div></div>' +
+                '<div class="details-section"><h3>اطلاعات</h3><div class="details-grid">' +
+                '<div class="detail-item"><h4>توسعه‌دهنده</h4><p>' + escapeHtml(app.developer || '-') + '</p></div>' +
+                '<div class="detail-item"><h4>دسته‌بندی</h4><p>' + escapeHtml(app.category || '-') + '</p></div>' +
+                '<div class="detail-item"><h4>زبان‌ها</h4><p>' + escapeHtml(app.details && app.details.languages || '-') + '</p></div>' +
+                '<div class="detail-item"><h4>قیمت</h4><p>' + escapeHtml(app.details && app.details.price || 'رایگان') + '</p></div>' +
+                '</div></div>';
+            appDetailPage.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            const backBtn = document.getElementById('detail-back-btn');
+            if (backBtn) backBtn.addEventListener('click', () => { appDetailPage.classList.remove('active'); document.body.style.overflow = ''; });
+        }
+        document.addEventListener('click', (e) => {
+            const card = e.target.closest('.app-card');
+            if (card) { const appKey = card.getAttribute('data-app'); if (appKey) openAppDetail(appKey); }
+        });
+        const openAppDetailBtn = document.getElementById('openAppDetail');
+        if (openAppDetailBtn) openAppDetailBtn.addEventListener('click', () => { if (Object.keys(appsData).length > 0) openAppDetail(Object.keys(appsData)[0]); });
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('afdstore_theme', isDark ? 'dark' : 'light');
+        });
+        if (localStorage.getItem('afdstore_theme') === 'dark') { document.body.classList.add('dark-mode'); themeIcon.textContent = '☀️'; }
+        renderAllApps();
+        const today = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const todayDate = document.getElementById('today-date');
+        if (todayDate) todayDate.textContent = new Intl.DateTimeFormat('fa-IR', options).format(today);
+    </script>
+</body>
+</html>
